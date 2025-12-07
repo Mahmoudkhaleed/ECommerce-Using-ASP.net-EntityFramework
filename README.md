@@ -1,331 +1,148 @@
-# ECommerce-Using-ASP.net-EntityFramework
-## Folders Architecture
+# ECommerce Using ASP.NET & Entity Framework
+
+[![.NET](https://img.shields.io/badge/.NET-7.0-blue)](https://dotnet.microsoft.com/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+A layered **E-Commerce solution** built with **ASP.NET Core**, **Entity Framework Core**, and follows **Clean Architecture** principles.
+
+---
+
+## Table of Contents
+
+* [Folder Structure](#folder-structure)
+* [Project Dependencies](#project-dependencies)
+* [Key Principles](#key-principles)
+* [File Naming Conventions](#file-naming-conventions)
+* [CSProj References Example](#csproj-references-example)
+
+---
+
+## Folder Structure
+
+```text
 ECommerce.Solution/
 │
 ├── src/
-│   │
-│   ├── ECommerce.Domain/                          # Core Business Layer
-│   │   ├── Entities/                              # Domain Entities
-│   │   │   ├── User.cs
-│   │   │   ├── Product.cs
-│   │   │   ├── Order.cs
-│   │   │   ├── OrderItem.cs
-│   │   │   ├── Category.cs
-│   │   │   ├── Brand.cs
-│   │   │   ├── Tag.cs
-│   │   │   ├── ProductTag.cs
-│   │   │   ├── ProductImage.cs
-│   │   │   ├── Review.cs
-│   │   │   ├── CartItem.cs
-│   │   │   ├── Wishlist.cs
-│   │   │   ├── Address.cs
-│   │   │   └── Payment.cs
-│   │   │
-│   │   ├── Interfaces/                            # Repository Contracts
-│   │   │   ├── IGenericRepository.cs
-│   │   │   ├── IUnitOfWork.cs
-│   │   │   ├── IProductRepository.cs
-│   │   │   ├── IOrderRepository.cs
-│   │   │   ├── IUserRepository.cs
-│   │   │   ├── ICategoryRepository.cs
-│   │   │   ├── IBrandRepository.cs
-│   │   │   ├── ICartRepository.cs
-│   │   │   ├── IReviewRepository.cs
-│   │   │   └── IWishlistRepository.cs
-│   │   │
-│   │   ├── Enums/                                 # Domain Enumerations
-│   │   │   ├── OrderStatus.cs
-│   │   │   ├── PaymentStatus.cs
-│   │   │   ├── PaymentMethod.cs
-│   │   │   └── UserRole.cs
-│   │   │
-│   │   ├── Exceptions/                            # Domain Exceptions
-│   │   │   ├── DomainException.cs
-│   │   │   ├── EntityNotFoundException.cs
-│   │   │   ├── InvalidOperationException.cs
-│   │   │   └── ValidationException.cs
-│   │   │
+│   ├── ECommerce.Domain/          # Core Business Layer
+│   │   ├── Entities/              # Domain Entities
+│   │   ├── Interfaces/            # Repository Contracts
+│   │   ├── Enums/                 # Domain Enumerations
+│   │   ├── Exceptions/            # Domain Exceptions
 │   │   └── ECommerce.Domain.csproj
 │   │
-│   ├── ECommerce.Application/                     # Business Logic Layer
-│   │   ├── DTOs/                                  # Data Transfer Objects
-│   │   │   ├── Product/
-│   │   │   │   ├── ProductDto.cs
-│   │   │   │   ├── CreateProductDto.cs
-│   │   │   │   ├── UpdateProductDto.cs
-│   │   │   │   └── ProductDetailsDto.cs
-│   │   │   ├── Order/
-│   │   │   │   ├── OrderDto.cs
-│   │   │   │   ├── CreateOrderDto.cs
-│   │   │   │   ├── OrderItemDto.cs
-│   │   │   │   └── CreateOrderItemDto.cs
-│   │   │   ├── User/
-│   │   │   │   ├── UserDto.cs
-│   │   │   │   ├── RegisterUserDto.cs
-│   │   │   │   ├── LoginDto.cs
-│   │   │   │   └── UserProfileDto.cs
-│   │   │   ├── Category/
-│   │   │   │   ├── CategoryDto.cs
-│   │   │   │   └── CreateCategoryDto.cs
-│   │   │   ├── Cart/
-│   │   │   │   ├── CartDto.cs
-│   │   │   │   └── AddToCartDto.cs
-│   │   │   └── Common/
-│   │   │       ├── PaginatedResult.cs
-│   │   │       └── ApiResponse.cs
-│   │   │
-│   │   ├── Services/                              # Business Services
-│   │   │   ├── Interfaces/
-│   │   │   │   ├── IProductService.cs
-│   │   │   │   ├── IOrderService.cs
-│   │   │   │   ├── IUserService.cs
-│   │   │   │   ├── IAuthService.cs
-│   │   │   │   ├── ICategoryService.cs
-│   │   │   │   ├── ICartService.cs
-│   │   │   │   ├── IPaymentService.cs
-│   │   │   │   └── IEmailService.cs
-│   │   │   │
-│   │   │   └── Implementations/
-│   │   │       ├── ProductService.cs
-│   │   │       ├── OrderService.cs
-│   │   │       ├── UserService.cs
-│   │   │       ├── AuthService.cs
-│   │   │       ├── CategoryService.cs
-│   │   │       ├── CartService.cs
-│   │   │       ├── PaymentService.cs
-│   │   │       └── EmailService.cs
-│   │   │
-│   │   ├── Mappings/                              # AutoMapper Profiles
-│   │   │   ├── ProductProfile.cs
-│   │   │   ├── OrderProfile.cs
-│   │   │   ├── UserProfile.cs
-│   │   │   └── CategoryProfile.cs
-│   │   │
-│   │   ├── Validators/                            # FluentValidation
-│   │   │   ├── CreateProductValidator.cs
-│   │   │   ├── CreateOrderValidator.cs
-│   │   │   ├── RegisterUserValidator.cs
-│   │   │   └── LoginValidator.cs
-│   │   │
-│   │   ├── Helpers/                               # Utility Classes
-│   │   │   ├── PaginationHelper.cs
-│   │   │   ├── SlugHelper.cs
-│   │   │   └── PriceCalculator.cs
-│   │   │
+│   ├── ECommerce.Application/     # Business Logic Layer
+│   │   ├── DTOs/                  # Data Transfer Objects
+│   │   ├── Services/              # Business Services
+│   │   ├── Mappings/              # AutoMapper Profiles
+│   │   ├── Validators/            # FluentValidation
+│   │   ├── Helpers/               # Utility Classes
 │   │   └── ECommerce.Application.csproj
 │   │
-│   ├── ECommerce.Infrastructure/                  # Data Access Layer
-│   │   ├── Data/                                  # Database Context
-│   │   │   ├── ApplicationDbContext.cs
-│   │   │   │
-│   │   │   ├── Configurations/                    # Entity Configurations
-│   │   │   │   ├── UserConfiguration.cs
-│   │   │   │   ├── ProductConfiguration.cs
-│   │   │   │   ├── OrderConfiguration.cs
-│   │   │   │   ├── OrderItemConfiguration.cs
-│   │   │   │   ├── CategoryConfiguration.cs
-│   │   │   │   ├── BrandConfiguration.cs
-│   │   │   │   ├── ProductImageConfiguration.cs
-│   │   │   │   ├── ReviewConfiguration.cs
-│   │   │   │   ├── CartItemConfiguration.cs
-│   │   │   │   ├── AddressConfiguration.cs
-│   │   │   │   └── PaymentConfiguration.cs
-│   │   │   │
-│   │   │   └── Seeders/                           # Database Seeders
-│   │   │       ├── DatabaseSeeder.cs
-│   │   │       ├── UserSeeder.cs
-│   │   │       ├── CategorySeeder.cs
-│   │   │       └── ProductSeeder.cs
-│   │   │
-│   │   ├── Repositories/                          # Repository Implementations
-│   │   │   ├── GenericRepository.cs
-│   │   │   ├── ProductRepository.cs
-│   │   │   ├── OrderRepository.cs
-│   │   │   ├── UserRepository.cs
-│   │   │   ├── CategoryRepository.cs
-│   │   │   ├── BrandRepository.cs
-│   │   │   ├── CartRepository.cs
-│   │   │   ├── ReviewRepository.cs
-│   │   │   ├── WishlistRepository.cs
-│   │   │   └── UnitOfWork.cs
-│   │   │
-│   │   ├── Identity/                              # Authentication & Authorization
-│   │   │   ├── JwtTokenGenerator.cs
-│   │   │   ├── PasswordHasher.cs
-│   │   │   └── ClaimsPrincipalFactory.cs
-│   │   │
-│   │   ├── Migrations/                            # EF Core Migrations
-│   │   │   ├── 20250101000000_InitialCreate.cs
-│   │   │   └── 20250102000000_AddProductImages.cs
-│   │   │
-│   │   ├── Services/                              # Infrastructure Services
-│   │   │   ├── FileStorageService.cs
-│   │   │   ├── BlobStorageService.cs
-│   │   │   └── CacheService.cs
-│   │   │
+│   ├── ECommerce.Infrastructure/  # Data Access Layer
+│   │   ├── Data/                  # DbContext & Configurations
+│   │   ├── Repositories/          # Repository Implementations
+│   │   ├── Identity/              # Auth & Security
+│   │   ├── Services/              # Infrastructure Services
+│   │   ├── Migrations/            # EF Core Migrations
 │   │   └── ECommerce.Infrastructure.csproj
 │   │
-│   └── ECommerce.API/                             # Presentation Layer
-│       ├── Controllers/                           # API Controllers
-│       │   ├── ProductsController.cs
-│       │   ├── OrdersController.cs
-│       │   ├── UsersController.cs
-│       │   ├── AuthController.cs
-│       │   ├── CategoriesController.cs
-│       │   ├── BrandsController.cs
-│       │   ├── CartController.cs
-│       │   ├── ReviewsController.cs
-│       │   └── WishlistController.cs
-│       │
-│       ├── Middleware/                            # Custom Middleware
-│       │   ├── ExceptionHandlingMiddleware.cs
-│       │   ├── RequestLoggingMiddleware.cs
-│       │   └── PerformanceMiddleware.cs
-│       │
-│       ├── Filters/                               # Action Filters
-│       │   ├── ValidationFilter.cs
-│       │   └── AuthorizationFilter.cs
-│       │
-│       ├── Extensions/                            # Extension Methods
-│       │   ├── ServiceCollectionExtensions.cs
-│       │   └── ApplicationBuilderExtensions.cs
-│       │
-│       ├── Configurations/                        # App Configurations
-│       │   ├── SwaggerConfiguration.cs
-│       │   ├── CorsConfiguration.cs
-│       │   └── JwtConfiguration.cs
-│       │
-│       ├── wwwroot/                               # Static Files
-│       │   ├── images/
-│       │   ├── css/
-│       │   └── js/
-│       │
-│       ├── appsettings.json                       # App Settings
-│       ├── appsettings.Development.json
-│       ├── appsettings.Production.json
-│       ├── Program.cs                             # Entry Point
+│   └── ECommerce.API/             # Presentation Layer
+│       ├── Controllers/           # API Controllers
+│       ├── Middleware/            # Custom Middleware
+│       ├── Filters/               # Action Filters
+│       ├── Extensions/            # Extension Methods
+│       ├── Configurations/        # App Configurations
+│       ├── wwwroot/               # Static Files
+│       ├── appsettings.json
+│       ├── Program.cs
 │       └── ECommerce.API.csproj
 │
-├── tests/                                         # Test Projects
+├── tests/                         # Test Projects
 │   ├── ECommerce.UnitTests/
-│   │   ├── Services/
-│   │   │   ├── ProductServiceTests.cs
-│   │   │   ├── OrderServiceTests.cs
-│   │   │   └── UserServiceTests.cs
-│   │   ├── Repositories/
-│   │   │   ├── ProductRepositoryTests.cs
-│   │   │   └── OrderRepositoryTests.cs
-│   │   └── ECommerce.UnitTests.csproj
-│   │
 │   ├── ECommerce.IntegrationTests/
-│   │   ├── Controllers/
-│   │   │   ├── ProductsControllerTests.cs
-│   │   │   └── OrdersControllerTests.cs
-│   │   ├── Repositories/
-│   │   │   └── RepositoryIntegrationTests.cs
-│   │   └── ECommerce.IntegrationTests.csproj
-│   │
 │   └── ECommerce.FunctionalTests/
-│       ├── Scenarios/
-│       │   ├── OrderPlacementTests.cs
-│       │   └── UserRegistrationTests.cs
-│       └── ECommerce.FunctionalTests.csproj
 │
-├── docs/                                          # Documentation
-│   ├── API/
-│   │   ├── swagger.json
-│   │   └── postman_collection.json
-│   ├── Architecture/
-│   │   ├── architecture-diagram.png
-│   │   ├── database-erd.png
-│   │   └── deployment-diagram.png
-│   └── README.md
-│
-├── scripts/                                       # Utility Scripts
-│   ├── database/
-│   │   ├── setup.sql
-│   │   └── seed-data.sql
-│   ├── deployment/
-│   │   ├── deploy.sh
-│   │   └── docker-compose.yml
-│   └── migrations/
-│       └── apply-migrations.sh
-│
+├── docs/                           # Documentation
+├── scripts/                        # Utility Scripts
 ├── .gitignore
 ├── .editorconfig
 ├── README.md
 ├── LICENSE
-└── ECommerce.sln                                  # Solution File
+└── ECommerce.sln
+```
 
+---
 
-════════════════════════════════════════════════════════════════════════
-PROJECT DEPENDENCIES (Reference Flow)
-════════════════════════════════════════════════════════════════════════
+## Project Dependencies
 
+```text
 ECommerce.API
-    ↓ (depends on)
+    ↓
     ├── ECommerce.Application
     └── ECommerce.Infrastructure
 
 ECommerce.Application
-    ↓ (depends on)
+    ↓
     └── ECommerce.Domain
 
 ECommerce.Infrastructure
-    ↓ (depends on)
+    ↓
     └── ECommerce.Domain
 
 ECommerce.Domain
-    ↓ (depends on)
-    └── Nothing! (Pure business logic, no dependencies)
+    ↓
+    └── None (Pure Domain Logic)
+```
 
+---
 
-════════════════════════════════════════════════════════════════════════
-KEY PRINCIPLES
-════════════════════════════════════════════════════════════════════════
+## Key Principles
 
-1. DOMAIN LAYER (Core)
-   - No dependencies on other projects
-   - Contains entities and interfaces only
-   - Pure business logic
-   - Framework-agnostic
+1. **Domain Layer (Core)**
 
-2. APPLICATION LAYER (Use Cases)
-   - Depends only on Domain
-   - Contains business logic and orchestration
-   - Defines DTOs and service interfaces
-   - Independent of infrastructure details
+   * No dependencies on other projects
+   * Contains entities, interfaces, and core business logic
+   * Framework-agnostic
 
-3. INFRASTRUCTURE LAYER (Implementation)
-   - Implements Domain interfaces
-   - Contains EF Core, database, external services
-   - Can be swapped without affecting other layers
+2. **Application Layer (Use Cases)**
 
-4. API LAYER (Presentation)
-   - Depends on Application and Infrastructure
-   - Entry point for HTTP requests
-   - Contains controllers and middleware
-   - Thin layer, delegates to services
+   * Depends only on Domain
+   * Contains DTOs, service interfaces, and orchestration logic
+   * Independent of infrastructure details
 
+3. **Infrastructure Layer (Implementation)**
 
-════════════════════════════════════════════════════════════════════════
-FILE NAMING CONVENTIONS
-════════════════════════════════════════════════════════════════════════
+   * Implements Domain interfaces
+   * Contains EF Core, database, external services
+   * Can be swapped without affecting other layers
 
-✅ Entities:          Product.cs, Order.cs
-✅ Interfaces:        IProductService.cs, IProductRepository.cs
-✅ Implementations:   ProductService.cs, ProductRepository.cs
-✅ DTOs:              ProductDto.cs, CreateProductDto.cs
-✅ Controllers:       ProductsController.cs (plural)
-✅ Configurations:    ProductConfiguration.cs
-✅ Validators:        CreateProductValidator.cs
-✅ Tests:             ProductServiceTests.cs
+4. **API Layer (Presentation)**
 
+   * Depends on Application and Infrastructure
+   * Entry point for HTTP requests
+   * Contains controllers, middleware, and filters
+   * Thin layer; delegates work to services
 
-════════════════════════════════════════════════════════════════════════
-CSPROJ REFERENCES EXAMPLE
-════════════════════════════════════════════════════════════════════════
+---
 
+## File Naming Conventions
+
+| Type            | Example                                   |
+| --------------- | ----------------------------------------- |
+| Entities        | Product.cs, Order.cs                      |
+| Interfaces      | IProductService.cs, IProductRepository.cs |
+| Implementations | ProductService.cs, ProductRepository.cs   |
+| DTOs            | ProductDto.cs, CreateProductDto.cs        |
+| Controllers     | ProductsController.cs (plural)            |
+| Configurations  | ProductConfiguration.cs                   |
+| Validators      | CreateProductValidator.cs                 |
+| Tests           | ProductServiceTests.cs                    |
+
+---
+
+## CSProj References Example
+
+```xml
 <!-- ECommerce.API.csproj -->
 <ItemGroup>
   <ProjectReference Include="..\ECommerce.Application\ECommerce.Application.csproj" />
@@ -344,5 +161,16 @@ CSPROJ REFERENCES EXAMPLE
 
 <!-- ECommerce.Domain.csproj -->
 <ItemGroup>
-  <!-- NO PROJECT REFERENCES - Pure domain logic -->
+  <!-- No project references -->
 </ItemGroup>
+```
+
+---
+
+✅ This README is now **GitHub-ready**, easy to navigate, and explains both the folder structure and architecture.
+
+---
+
+If you want, I can also **add a nice visual diagram** for GitHub showing the dependency flow between layers—it will make the repo look very professional.
+
+Do you want me to do that?
